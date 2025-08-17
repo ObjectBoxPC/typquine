@@ -6,6 +6,10 @@ typquine:
     - apt-get install -y --no-install-recommends binutils dosbox
     - as -o typquine.o typquine.s
     - ld -Ttext=0x100 -e 0x100 --oformat binary -o typquine.com typquine.o
-    - printf "[autoexec]\nMOUNT C \"$PWD\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nEXIT" > dosbox.conf
+    - as -o typquinl.o typquinl.s
+    - ld -Ttext=0x100 -e 0x100 --oformat binary -o typquinl.com typquinl.o
+    - printf "[autoexec]\nMOUNT C \"$PWD\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nTYPQUINL.COM > TYPQUINL.LOG\nEXIT" > dosbox.conf
   script:
-    - (SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox && cmp typquine.com TYPQUINE.LOG)
+    - SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox
+    - cmp typquine.com TYPQUINE.LOG
+    - cmp typquinl.com TYPQUINL.LOG
