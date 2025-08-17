@@ -1,5 +1,7 @@
+# 16-bit mode
 .code16
 
+# Duplicate the following: First instance is used as code and second instance is used as data
 .rept 2
 
 # Set AH to 0x40, then save value on stack (lower byte AL is somewhat arbitrary)
