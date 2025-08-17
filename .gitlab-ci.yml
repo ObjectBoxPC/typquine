@@ -1,0 +1,11 @@
+typquine:
+  stage: test
+  image: debian:trixie-slim
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends binutils dosbox
+    - as -o typquine.o typquine.s
+    - ld -Ttext=0x100 -e 0x100 --oformat binary -o typquine.com typquine.o
+    - printf "[autoexec]\nMOUNT C \"$PWD\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nEXIT" > dosbox.conf
+  script:
+    - (SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox && cmp typquine.com TYPQUINE.LOG)
