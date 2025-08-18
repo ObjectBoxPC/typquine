@@ -1,4 +1,4 @@
-## Typeable DOS Quine
+# Typeable DOS Quine
 
 The typeable DOS quine (`TYPQUINE`) is a DOS COM executable that consists entirely of ASCII printable characters and outputs its own contents when run. The techniques for creating machine code consisting of printable ASCII characters are inspired by the EICAR test file. Further discussion is available on my [blog](https://objectboxpc.name/blog/2025/01/typeable-dos-quine/).
 
