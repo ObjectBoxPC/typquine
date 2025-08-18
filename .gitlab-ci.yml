@@ -5,9 +5,9 @@ typquine:
     - apt-get update
     - apt-get install -y --no-install-recommends binutils dosbox
     - as -o typquine.o typquine.s
-    - ld -Ttext=0x100 -e 0x100 --oformat binary -o typquine.com typquine.o
+    - objcopy -O binary typquine.o typquine.com
     - as -o typquinl.o typquinl.s
-    - ld -Ttext=0x100 -e 0x100 --oformat binary -o typquinl.com typquinl.o
+    - objcopy -O binary typquinl.o typquinl.com
     - printf "[autoexec]\nMOUNT C \"$PWD\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nTYPQUINL.COM > TYPQUINL.LOG\nEXIT" > dosbox.conf
   script:
     - SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox
