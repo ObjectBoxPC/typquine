@@ -8,8 +8,9 @@ typquine:
     - objcopy -O binary typquine.o typquine.com
     - as -o typquinl.o typquinl.s
     - objcopy -O binary typquinl.o typquinl.com
-    - printf "[autoexec]\nMOUNT C \"$PWD\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nTYPQUINL.COM > TYPQUINL.LOG\nEXIT" > dosbox.conf
+    - export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
   script:
-    - SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox
+    - printf "[autoexec]\nMOUNT C \"%s\"\nC:\nTYPQUINE.COM > TYPQUINE.LOG\nTYPQUINL.COM > TYPQUINL.LOG\nEXIT" "$PWD" > dosbox.conf
+    - dosbox
     - cmp typquine.com TYPQUINE.LOG
     - cmp typquinl.com TYPQUINL.LOG
